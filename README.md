@@ -1,4 +1,4 @@
-# PCL2 原版游戏下载修复器 (PCL2 Vanilla Download Unlock)
+# PCL2 原版游戏下载修复器 (PCL2-Download-Fix-2.99.2.0)
 
 > **直接下载**（v1.1.0）：
 > - 图形界面版：[`PclFixGui.exe`](https://github.com/tbzuowen-max/PCL2-Download-Fix-2.99.2.0/releases/download/v1.1.0/PclFixGui.exe) —— 免安装，双击即用，支持拖拽
