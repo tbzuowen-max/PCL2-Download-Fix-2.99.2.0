@@ -1,0 +1,13 @@
+# 构建产物
+PclFixTool.exe
+*.exe
+
+# PCL 运行数据与备份
+PCL/
+*.bak
+
+# 编辑器
+*.user
+.vs/
+bin/
+obj/
