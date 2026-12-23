@@ -1,6 +1,10 @@
 # PCL2 原版游戏下载修复器 (PCL2 Vanilla Download Unlock)
 
-> **直接下载**：[`PclFixTool.exe`](https://github.com/tbzuowen-max/PCL2-Download-Fix-2.99.2.0/releases/download/v1.0.0/PclFixTool.exe)（v1.0.0，23,040 字节，SHA-256 `03C9DB5113AB7D2AEE0ACB55460ADC02CEA9B863A42A72E0CF9150F98CB89D97`），免安装、双击即用（命令行工具）。
+> **直接下载**（v1.1.0）：
+> - 图形界面版：[`PclFixGui.exe`](https://github.com/tbzuowen-max/PCL2-Download-Fix-2.99.2.0/releases/download/v1.1.0/PclFixGui.exe) —— 免安装，双击即用，支持拖拽
+> - 命令行版：[`PclFixTool.exe`](https://github.com/tbzuowen-max/PCL2-Download-Fix-2.99.2.0/releases/download/v1.1.0/PclFixTool.exe)
+>
+> 仅包含工具，**不包含 PCL 程序本体**。
 
 给 **Plain Craft Launcher 2 2.99.2.0**（Build 421，官方正式版）恢复「下载 → 原版游戏」功能的
 最小 IL 补丁工具：**只改 5 个字节**，文件大小、版本号、其余内容完全不变。
@@ -58,6 +62,23 @@ IL_0065: ...                          ; 真实分支：ldsfld DlClientListLoader
 
 ## 用法
 
+### 图形界面版（推荐）
+
+双击 `PclFixGui.exe`，工具会自动检测常见位置的 PCL 主程序；也可以把 `Plain Craft Launcher 2.exe`
+**直接拖进窗口**或点「浏览」选择。然后：
+
+- 状态显示**橙色「未打补丁」**→ 点「打 补 丁」
+- 状态变为**绿色「补丁完成」**即成功；「还原备份」可一键恢复原文件
+- 已打补丁 / 版本不适用 / 文件被占用等情况都会明确提示
+
+### 命令行版
+
+```bat
+PclFixTool.exe patch   "D:\你的目录\Plain Craft Launcher 2.exe"   rem 打补丁（自动备份 .bak）
+PclFixTool.exe analyze "D:\你的目录\Plain Craft Launcher 2.exe"   rem 只读分析/查看状态
+PclFixTool.exe restore "D:\你的目录\Plain Craft Launcher 2.exe"   rem 从备份还原
+```
+
 ### 编译
 
 需要 Windows 自带 .NET Framework 4.x 的 `csc.exe`（C# 5），无任何第三方依赖：
@@ -66,30 +87,8 @@ IL_0065: ...                          ; 真实分支：ldsfld DlClientListLoader
 build\build.cmd
 ```
 
-### 打补丁
-
-1. 完全退出 PCL（任务管理器确认没有 `Plain Craft Launcher 2.exe`）
-2. 运行：
-
-```bat
-PclFixTool.exe patch "D:\你的目录\Plain Craft Launcher 2.exe"
-```
-
-- 首次打补丁自动备份为 `Plain Craft Launcher 2.exe.bak`
-- 输出 `[校验] 回读一致，写入成功` 即完成
-- 已修补的文件会提示「无需重复操作」，不会重复写入
-
-### 查看状态（只读，不改文件）
-
-```bat
-PclFixTool.exe analyze "D:\你的目录\Plain Craft Launcher 2.exe"
-```
-
-输出包含 `LoaderInit` 的反汇编；看到 `IL_000B: br.s IL_0065` 即为已修补。
-
-### 还原
-
-把同目录下的 `Plain Craft Launcher 2.exe.bak` 改名覆盖回原文件即可。
+同时生成 `PclFixTool.exe`（命令行）与 `PclFixGui.exe`（图形界面）两个版本，共用
+`src/PclFixCore.cs` 核心逻辑。
 
 ## 验证
 
