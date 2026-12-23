@@ -1,5 +1,7 @@
 # PCL2 原版游戏下载修复器 (PCL2 Vanilla Download Unlock)
 
+> **直接下载**：[`PclFixTool.exe`](https://github.com/tbzuowen-max/PCL2-Download-Fix-2.99.2.0/releases/download/v1.0.0/PclFixTool.exe)（v1.0.0，23,040 字节，SHA-256 `03C9DB5113AB7D2AEE0ACB55460ADC02CEA9B863A42A72E0CF9150F98CB89D97`），免安装、双击即用（命令行工具）。
+
 给 **Plain Craft Launcher 2 2.99.2.0**（Build 421，官方正式版）恢复「下载 → 原版游戏」功能的
 最小 IL 补丁工具：**只改 5 个字节**，文件大小、版本号、其余内容完全不变。
 
