@@ -14,7 +14,11 @@ echo [1/2] 构建命令行版 PclFixTool.exe ...
 if errorlevel 1 exit /b 1
 
 echo [2/2] 构建图形界面版 PclFixGui.exe ...
-"%CSC%" /nologo /target:winexe /platform:anycpu /optimize+ /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:PclFixGui.exe src\PclFixCore.cs src\PclFixGui.cs
+if exist app-icon.ico (
+    "%CSC%" /nologo /target:winexe /platform:anycpu /optimize+ /r:System.Windows.Forms.dll /r:System.Drawing.dll /win32icon:app-icon.ico /out:PclFixGui.exe src\PclFixCore.cs src\PclFixGui.cs
+) else (
+    "%CSC%" /nologo /target:winexe /platform:anycpu /optimize+ /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:PclFixGui.exe src\PclFixCore.cs src\PclFixGui.cs
+)
 if errorlevel 1 exit /b 1
 
 echo.
