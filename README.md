@@ -1,8 +1,8 @@
 # PCL2 原版游戏下载修复器 (PCL2-Download-Fix-2.99.2.0)
 
-> **直接下载**（v1.1.0）：
-> - 图形界面版：[`PclFixGui.exe`](https://github.com/tbzuowen-max/PCL2-Download-Fix-2.99.2.0/releases/download/v1.1.0/PclFixGui.exe) —— 免安装，双击即用，支持拖拽
-> - 命令行版：[`PclFixTool.exe`](https://github.com/tbzuowen-max/PCL2-Download-Fix-2.99.2.0/releases/download/v1.1.0/PclFixTool.exe)
+> **直接下载**（v1.2.0，图形界面版 · Material Design 3 风格）：
+> [`PclFixGui.exe`](https://github.com/tbzuowen-max/PCL2-Download-Fix-2.99.2.0/releases/download/v1.2.0/PclFixGui.exe)
+> —— 免安装，双击即用，支持拖拽；35,840 字节，SHA-256 `93A8DE28DFF29AADD664CC299116938FADC09BF5768D34CAC3FB3A76B980C6FA`
 >
 > 仅包含工具，**不包含 PCL 程序本体**。
 
@@ -62,13 +62,13 @@ IL_0065: ...                          ; 真实分支：ldsfld DlClientListLoader
 
 ## 用法
 
-### 图形界面版（推荐）
+### 图形界面版（Material Design 3 风格）
 
 双击 `PclFixGui.exe`，工具会自动检测常见位置的 PCL 主程序；也可以把 `Plain Craft Launcher 2.exe`
 **直接拖进窗口**或点「浏览」选择。然后：
 
-- 状态显示**橙色「未打补丁」**→ 点「打 补 丁」
-- 状态变为**绿色「补丁完成」**即成功；「还原备份」可一键恢复原文件
+- 状态显示**琥珀色「未打补丁」**→ 点「打补丁」
+- 状态变为**青绿色「补丁完成」**即成功；「还原备份」可一键恢复原文件
 - 已打补丁 / 版本不适用 / 文件被占用等情况都会明确提示
 
 ### 命令行版
