@@ -11,3 +11,6 @@ PCL/
 .vs/
 bin/
 obj/
+
+# 本地截图
+*.png
