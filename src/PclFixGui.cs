@@ -149,11 +149,22 @@ namespace PclFixGui
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                      ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
-            BackColor = Md.Surface; // 与窗体一致，圆角外不留直角色块
+            BackColor = fill;
         }
-        public int Radius { get { return radius; } set { radius = value; Invalidate(); } }
-        public Color FillColor { get { return fill; } set { fill = value; Invalidate(); } }
-        protected override void OnPaintBackground(PaintEventArgs e) { /* 不填充直角背景 */ }
+        public int Radius { get { return radius; } set { radius = value; UpdateRegion(); Invalidate(); } }
+        public Color FillColor { get { return fill; } set { fill = value; BackColor = value; Invalidate(); } }
+        // 圆角外区域裁剪给父控件绘制，避免露出未初始化的黑色表面（圆角黑边）
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+            UpdateRegion();
+        }
+        void UpdateRegion()
+        {
+            if (Width < 2 || Height < 2) return;
+            using (var path = Md.Rounded(new Rectangle(0, 0, Width, Height), radius))
+                Region = new Region(path);
+        }
         protected override void OnControlAdded(ControlEventArgs e)
         {
             var l = e.Control as Label;
